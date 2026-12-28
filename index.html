@@ -30,7 +30,7 @@ let tab='outbound',plans={};const $=id=>document.getElementById(id), pad=n=>Stri
 function dateInput(d){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
 function showToast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2800)}
 function minutes(id,def){const v=$(id).value,m=/^(\d{2}):(\d{2})$/.exec(v);return m?+m[1]*60 + +m[2]:def}
-function clock(n){n=((Math.round(n)%1440)+1440)%1440;const h=Math.floor(n/60);return `${h%12||12}:${pad(n%60)} ${h<12?'AM':'PM}'`}
+function clock(n){n=((Math.round(n)%1440)+1440)%1440;const h=Math.floor(n/60);return `${h%12||12}:${pad(n%60)} ${h<12?'AM':'PM'}`}
 function dayLabel(d){return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}
 function localDate(s,fallback){return s?new Date(s):fallback}
 function utcAt(day,mins,offset){const date=new Date(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate()));date.setUTCMinutes(date.getUTCMinutes()+mins-offset*60);return date}
